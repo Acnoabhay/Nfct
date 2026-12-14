@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1020"><meta name="description" content="TapLink — share information directly between nearby phones.">
+<title>TapLink · Mobile Share</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090f1d;--surface:#111c2d;--surface2:#17253a;--line:#293b54;--muted:#9aabc2;--text:#eff5ff;--mint:#72e0c5;--blue:#91baff;--danger:#ff9e9e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1d3b53 0,transparent 48%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:13px 16px;font-weight:700;background:var(--mint);color:#08211e}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#20334c;color:var(--text);border:1px solid #3a526e}.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}main{max-width:760px;margin:auto;padding:22px 17px 45px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.logo{font:700 20px "Space Grotesk";letter-spacing:-.5px}.logo span{color:var(--mint)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:6px 10px;letter-spacing:1px}.hero{text-align:center;padding:8px 8px 24px}.symbol{width:86px;height:86px;border:1px solid #4d8d8c;border-radius:26px;background:linear-gradient(145deg,#1c4852,#152b40);display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 15px 50px #52d9c41c}.symbol svg{width:42px;stroke:var(--mint)}h1{font:700 clamp(31px,7vw,46px)/1.05 "Space Grotesk";letter-spacing:-1.7px;margin:0 0 12px}.hero p{max-width:500px;margin:auto;color:var(--muted);line-height:1.6}.status{margin:19px auto 0;max-width:540px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#111c2c;color:var(--muted);font-size:13px;text-align:left}.status b{color:var(--mint)}.card{background:linear-gradient(155deg,#15243a,#101a2a);border:1px solid var(--line);border-radius:20px;padding:19px;margin-top:15px}.card h2{font:600 19px "Space Grotesk";margin:0 0 5px}.desc{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{margin:12px 0}label{display:block;font-size:12px;color:#c6d4e7;margin:0 0 6px}input,textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #344963;background:#0b1524;color:var(--text);outline:none}textarea{min-height:100px;resize:vertical}input:focus,textarea:focus{border-color:var(--mint)}.full{width:100%}.qrwrap{display:none;text-align:center;padding:14px;background:#fff;border-radius:16px;width:max-content;max-width:100%;margin:16px auto}.qrwrap img,.qrwrap canvas{max-width:100%}.peerid{font:600 12px ui-monospace,monospace;color:var(--blue);overflow-wrap:anywhere;text-align:center;margin:10px 0}.divider{display:flex;align-items:center;gap:12px;color:#71839c;font-size:11px;margin:14px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}.scanner{display:none;margin-top:12px;border-radius:14px;overflow:hidden}.notice{padding:12px;border-radius:12px;background:#0b1625;border:1px solid var(--line);font-size:13px;color:var(--muted);margin-top:13px;white-space:pre-wrap;overflow-wrap:anywhere}.notice.good{border-color:#397b70;color:#b7eee0}.notice.bad{border-color:#81515a;color:#ffc4c4}.tabs{display:flex;gap:8px;margin-top:14px}.tabs button{flex:1}.hidden{display:none!important}.fine{font-size:12px;color:#8193aa;line-height:1.55;margin:12px 2px}.receive{display:grid;gap:10px}.received{display:none}.received h3{font-size:16px}.received pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e4f5;font:14px/1.6 "DM Sans"}.foot{text-align:center;color:#667b95;font-size:11px;margin-top:24px}@media(max-width:520px){main{padding:17px 13px 36px}.card{padding:16px}.actions{grid-template-columns:1fr}.tag{font-size:10px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">Tap<span>Link</span></div><div class="tag">PHONE TO PHONE</div></header>
+<section class="hero">
+<div class="symbol"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.3" stroke-linecap="round"><rect x="15" y="5" width="18" height="38" rx="4"/><path d="M21 10h6M22 37h4M7 17c-3 4-3 10 0 14M41 17c3 4 3 10 0 14M11 21c-1 2-1 4 0 6M37 21c1 2 1 4 0 6"/></svg></div>
+<h1>Share in a tap.</h1><p>Connect two phones and send text, links or contact details. Your content travels directly between devices using an encrypted WebRTC data connection.</p>
+<div class="status" id="connectionStatus"><b>● Ready</b> · Create a share room or join another phone.</div>
+</section>
+<section class="card">
+<h2>01 / Send from this phone</h2><p class="desc">Create a one-time room. Let the other phone scan your QR code or enter your connection ID.</p>
+<button class="full" id="createBtn">Create share room</button>
+<div id="senderArea" class="hidden">
+<div class="qrwrap" id="qrWrap"><div id="qrcode"></div></div>
+<div class="peerid" id="myPeerId"></div>
+<div class="field"><label for="payload">MESSAGE / LINK TO SHARE</label><textarea id="payload" maxlength="5000" placeholder="Type a message, paste a link, or share contact details…"></textarea></div>
+<button class="full" id="sendBtn" disabled>Send to connected phone</button>
+<div class="notice" id="senderNotice">Waiting for the other phone to connect…</div>
+</div>
+</section>
+<section class="card">
+<h2>02 / Receive on this phone</h2><p class="desc">Scan the sender's QR code or enter their connection ID. Accept the connection to receive their message.</p>
+<div class="receive">
+<button class="full secondary" id="scanBtn">Scan sender QR code</button>
+<div id="reader" class="scanner"></div>
+<div class="divider">OR ENTER CONNECTION ID</div>
+<div class="field" style="margin:0"><input id="remoteId" autocomplete="off" placeholder="Paste sender's connection ID"></div>
+<button class="full" id="joinBtn">Connect to sender</button>
+</div>
+<div class="notice" id="receiverNotice">No connection yet.</div>
+<div class="received" id="receivedArea"><h3>Message received</h3><pre id="receivedText"></pre><button class="secondary full" id="copyBtn">Copy received information</button></div>
+</section>
+<section class="card">
+<h2>How this demo works</h2>
+<p class="desc" style="margin-bottom:0">QR code exchanges a temporary connection ID. PeerJS helps establish the connection; the message itself is sent over a WebRTC data channel between the phones. Both phones need internet access for connection setup. This is not native NFC peer-to-peer.</p>
+</section>
+<p class="fine">Privacy: messages are not intentionally stored by this page or sent to an application database. A public PeerJS signaling service is used to help the phones find each other; WebRTC encrypts data in transit. Do not share passwords, payment details or other sensitive information in this demo.</p>
+<footer class="foot">TapLink · Mobile-to-mobile sharing demo · Requires HTTPS and a modern browser</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let peer=null,conn=null,qr=null,scanner=null,lastReceived='';
+function status(html){$('connectionStatus').innerHTML=html}
+function notice(id,msg,kind=''){const el=$(id);el.textContent=msg;el.className='notice '+kind}
+function setConnected(){status('<b>● Connected</b> · Phones are linked. You can send information.');$('sendBtn').disabled=false;notice('senderNotice','Connected securely. Enter information above and send it.','good');notice('receiverNotice','Connected to sender. Waiting for information…','good')}
+function setupConnection(c){
+ conn=c;
+ c.on('open',setConnected);
+ c.on('data',data=>{
+   if(data&&data.type==='taplink-message'&&typeof data.text==='string'){
+     lastReceived=data.text;$('receivedText').textContent=data.text;$('receivedArea').style.display='block';
+     notice('receiverNotice','Information received successfully.','good');
+   }
+ });
+ c.on('close',()=>{status('Connection closed. Create or join a new room to share again.');$('sendBtn').disabled=true;notice('receiverNotice','The other phone disconnected.')});
+ c.on('error',e=>notice('receiverNotice','Connection error: '+e.message,'bad'));
+}
+$('createBtn').onclick=()=>{
+ if(!window.Peer){notice('senderNotice','Could not load connection library. Check internet and reload.','bad');return}
+ $('createBtn').disabled=true;notice('senderNotice','Creating your one-time room…');
+ peer=new Peer();
+ peer.on('open',id=>{
+   $('senderArea').classList.remove('hidden');$('myPeerId').textContent='YOUR CONNECTION ID · '+id;
+   $('qrWrap').style.display='block';$('qrcode').innerHTML='';
+   qr=new QRCode($('qrcode'),{text:id,width:210,height:210,colorDark:'#07111f',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+   notice('senderNotice','Room ready. Ask the other phone to scan this QR code or enter the ID.');status('<b>● Room ready</b> · Waiting for receiver.');
+ });
+ peer.on('connection',c=>setupConnection(c));
+ peer.on('error',e=>{notice('senderNotice','Room error: '+e.type+' — '+e.message,'bad');$('createBtn').disabled=false});
+};
+$('sendBtn').onclick=()=>{
+ if(!conn||!conn.open)return;
+ const text=$('payload').value.trim();if(!text){notice('senderNotice','Type something to share first.');return}
+ conn.send({type:'taplink-message',text});
+ notice('senderNotice','Sent successfully. You can send another message.','good');
+};
+async function join(id){
+ id=(id||'').trim();if(!id){notice('receiverNotice','Scan a sender QR code or enter a connection ID.','bad');return}
+ if(!window.Peer){notice('receiverNotice','Could not load connection library. Check internet and reload.','bad');return}
+ $('joinBtn').disabled=true;notice('receiverNotice','Connecting to sender…');
+ peer=new Peer();
+ peer.on('open',()=>{const c=peer.connect(id,{reliable:true});setupConnection(c);});
+ peer.on('error',e=>{notice('receiverNotice','Could not connect: '+e.type+' — '+e.message,'bad');$('joinBtn').disabled=false});
+}
+$('joinBtn').onclick=()=>join($('remoteId').value);
+$('scanBtn').onclick=async()=>{
+ if(!window.Html5Qrcode){notice('receiverNotice','QR scanner library did not load. Enter the ID manually.','bad');return}
+ $('reader').style.display='block';$('scanBtn').disabled=true;
+ try{
+  scanner=new Html5Qrcode('reader');
+  await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:230,height:230}},async decoded=>{
+    $('remoteId').value=decoded;
+    await scanner.stop();$('reader').style.display='none';$('scanBtn').disabled=false;
+    await join(decoded);
+  },()=>{});
+ }catch(e){notice('receiverNotice','Camera unavailable: '+e+'. You can enter the ID manually.','bad');$('scanBtn').disabled=false}
+};
+$('copyBtn').onclick=async()=>{
+ try{await navigator.clipboard.writeText(lastReceived);$('copyBtn').textContent='Copied!';setTimeout(()=>$('copyBtn').textContent='Copy received information',1600)}
+ catch(e){notice('receiverNotice','Clipboard permission unavailable. Select and copy the received text manually.')}
+};
+</script></body></html>
